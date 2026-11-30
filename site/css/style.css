@@ -336,3 +336,44 @@ a.card { display: block; }
 .info .map-links a { color: var(--paper); }
 .map-links a { color: var(--green); }
 @media (max-width: 760px) { .map-embed-big { aspect-ratio: 4 / 3; } }
+
+/* 실시간 접수상태 */
+.live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); margin-left: auto; margin-right: 10px; white-space: nowrap; }
+.ls-dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa39e; flex: 0 0 9px; display: inline-block; }
+.is-open .ls-dot { background: #2e9e5b; box-shadow: 0 0 0 0 rgba(46,158,91,.5); animation: lspulse 2s infinite; }
+.is-lunch .ls-dot, .is-before .ls-dot { background: #e0a030; }
+.is-closed .ls-dot { background: #c0533a; }
+@keyframes lspulse { 0% { box-shadow: 0 0 0 0 rgba(46,158,91,.5); } 70% { box-shadow: 0 0 0 8px rgba(46,158,91,0); } 100% { box-shadow: 0 0 0 0 rgba(46,158,91,0); } }
+.live-card { display: flex; align-items: center; gap: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: -12px 0 28px; max-width: 460px; }
+.live-card .ls-dot { width: 12px; height: 12px; flex-basis: 12px; }
+.ls-text { display: flex; flex-direction: column; line-height: 1.4; }
+.ls-text strong { font-size: 17px; color: var(--green-deep); }
+.ls-text span { font-size: 14px; color: var(--ink-soft); }
+.info .live-card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); margin: 0 0 20px; max-width: none; }
+.info .ls-text strong { color: var(--paper); }
+.info .ls-text span { color: rgba(247,243,234,.75); }
+[data-live-status][hidden] { display: none; }
+@media (max-width: 760px) {
+  .live-pill { margin-right: 8px; padding: 5px 10px; font-size: 12px; }
+  .live-card { margin-top: 0; }
+}
+.live-pill { margin-left: 0; }
+.nav { margin: 0 auto; }
+@media (max-width: 960px) { .hero-visual.hero-photo { aspect-ratio: 4 / 3; } }
+@media (max-width: 760px) { .live-pill { margin-left: auto; } }
+
+/* 요일별 진료시간표 */
+.hours-week { font-size: 15px; }
+.hours-week thead th { font-size: 13px; font-weight: 500; color: rgba(247,243,234,.6); padding: 8px 6px; width: auto; }
+.hours-week th, .hours-week td { padding: 11px 6px; white-space: nowrap; width: auto; }
+.hours-week tbody th { width: 64px; }
+.hours-week td:last-child, .hours-week thead th:last-child { text-align: right; }
+.hours-week tr.off td { text-align: left; }
+.hours-week tr.is-today { background: rgba(255,255,255,.08); }
+.hours-week tr.is-today th { color: #fff; font-weight: 700; }
+.today-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #e8c77a; color: #1f4334; font-size: 11px; font-weight: 700; vertical-align: 2px; }
+@media (max-width: 480px) {
+  .hours-week { font-size: 13.5px; }
+  .hours-week th, .hours-week td { padding: 10px 4px; }
+  .hours-week tbody th { width: 52px; }
+}

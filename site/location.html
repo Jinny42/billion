@@ -23,6 +23,7 @@
         <a href="location.html" class="active" aria-current="page">오시는 길</a>
         <a href="reservation.html">예약/문의</a>
       </nav>
+      <span class="live-pill" data-live-status hidden><i class="ls-dot"></i><span class="ls-label"></span></span>
       <a href="tel:031-8016-7575" class="header-tel">📞 031-8016-7575</a>
       <button class="menu-btn" aria-label="메뉴 열기" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
     </div>
@@ -70,13 +71,23 @@
           <h2>진료 시간</h2>
         </div>
         <div class="info-box">
-          <table class="hours">
-              <tr><th>월 · 화 · 수 · 금</th><td>10:00 – 18:30</td></tr>
-              <tr><th>토요일</th><td>10:00 – 14:00</td></tr>
-              <tr><th>점심시간</th><td>13:00 – 14:00 <small>(평일)</small></td></tr>
-              <tr class="off"><th>휴진</th><td>목요일 · 일요일 · 공휴일</td></tr>
+          <div class="live-card" data-live-status hidden>
+            <i class="ls-dot"></i>
+            <div class="ls-text"><strong class="ls-label"></strong><span class="ls-detail"></span></div>
+          </div>
+          <table class="hours hours-week">
+              <thead><tr><th>요일</th><th>진료</th><th>휴게</th><th>접수마감</th></tr></thead>
+              <tbody>
+                <tr data-dow="1"><th>월</th><td>10:00 – 18:30</td><td>13:00 – 14:00</td><td>18:00</td></tr>
+                <tr data-dow="2"><th>화</th><td>10:00 – 18:30</td><td>13:00 – 14:00</td><td>18:00</td></tr>
+                <tr data-dow="3"><th>수</th><td>10:00 – 18:30</td><td>13:00 – 14:00</td><td>18:00</td></tr>
+                <tr data-dow="4" class="off"><th>목</th><td colspan="3">정기휴무</td></tr>
+                <tr data-dow="5"><th>금</th><td>10:00 – 18:30</td><td>13:00 – 14:00</td><td>18:00</td></tr>
+                <tr data-dow="6"><th>토</th><td>10:00 – 14:00</td><td>없음</td><td>13:30</td></tr>
+                <tr data-dow="0" class="off"><th>일</th><td colspan="3">정기휴무</td></tr>
+              </tbody>
             </table>
-          <p class="hours-note">접수 마감은 진료 종료 <span class="tbd">[30]분</span> 전입니다.</p>
+            <p class="hours-note">접수는 진료 종료 30분 전에 마감됩니다. 평일은 18:00, 토요일은 13:30까지 접수해 주세요. 평일 점심 휴게시간은 13:00부터 14:00까지입니다. 목요일과 일요일은 정기휴무이며, 공휴일은 휴진합니다.</p>
         </div>
       </div>
     </section>
@@ -98,5 +109,6 @@
     <a href="reservation.html" class="btn btn-primary">예약 안내</a>
   </div>
 
+  <script src="js/status.js"></script>
 </body>
 </html>
