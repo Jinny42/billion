@@ -320,3 +320,9 @@ a.card { display: block; }
   .hero-visual.hero-photo { display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); max-width: 520px; order: -1; }
 }
 .hero-visual.hero-photo { aspect-ratio: 1 / 1; border-radius: 24px; background-position: center; }
+
+/* 예약 카드 버튼 높이 맞춤 */
+.reserve-card { display: flex; flex-direction: column; align-items: center; }
+.reserve-card p { flex: 1; }
+.reserve-card .btn { margin-top: auto; }
+.btn { border: 1px solid transparent; } .btn-ghost { border-color: var(--green); }
