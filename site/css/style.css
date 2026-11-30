@@ -310,3 +310,13 @@ a.card { display: block; }
   .cta-inner h2 { font-size: 24px; }
 }
 .hours th { white-space: nowrap; padding-right: 16px; }
+
+/* 히어로 실사진 */
+.hero-visual.hero-photo {
+  background: url("../images/entrance.jpg") center 30% / cover no-repeat;
+  box-shadow: 0 20px 50px rgba(31, 67, 52, 0.18);
+}
+@media (max-width: 960px) {
+  .hero-visual.hero-photo { display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); max-width: 520px; order: -1; }
+}
+.hero-visual.hero-photo { aspect-ratio: 1 / 1; border-radius: 24px; background-position: center; }
