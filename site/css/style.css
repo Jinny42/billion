@@ -326,3 +326,13 @@ a.card { display: block; }
 .reserve-card p { flex: 1; }
 .reserve-card .btn { margin-top: auto; }
 .btn { border: 1px solid transparent; } .btn-ghost { border-color: var(--green); }
+
+/* 구글 지도 */
+.map-embed { aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; margin-bottom: 8px; background: var(--paper-2); }
+.map-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-embed-big { aspect-ratio: 21 / 9; border-radius: var(--radius); }
+.map-links { font-size: 14px; margin-bottom: 18px; }
+.map-links a { text-decoration: underline; }
+.info .map-links a { color: var(--paper); }
+.map-links a { color: var(--green); }
+@media (max-width: 760px) { .map-embed-big { aspect-ratio: 4 / 3; } }
