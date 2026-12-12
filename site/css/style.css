@@ -311,15 +311,29 @@ a.card { display: block; }
 }
 .hours th { white-space: nowrap; padding-right: 16px; }
 
-/* 히어로 실사진 */
-.hero-visual.hero-photo {
-  background: url("../images/entrance.jpg") center 30% / cover no-repeat;
+/* 히어로 브랜드 비주얼 (실사진 대신) */
+.hero-visual.hero-brand {
+  aspect-ratio: 1 / 1; border-radius: 24px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.10), transparent 55%),
+    linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);
   box-shadow: 0 20px 50px rgba(31, 67, 52, 0.18);
+  flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: var(--paper); padding: 40px;
 }
+.hero-brand .hb-mark {
+  width: 46%; aspect-ratio: 1 / 1; border-radius: 50%;
+  border: 2px solid rgba(247, 243, 234, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-weight: 700; font-size: clamp(64px, 9vw, 128px); line-height: 1;
+  margin-bottom: 18px;
+}
+.hero-brand .hb-name { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: 0.08em; }
+.hero-brand .hb-sub { font-size: 14px; letter-spacing: 0.2em; opacity: 0.75; }
 @media (max-width: 960px) {
-  .hero-visual.hero-photo { display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); max-width: 520px; order: -1; }
+  .hero-visual.hero-brand { display: flex; aspect-ratio: 4 / 3; border-radius: var(--radius); max-width: 520px; width: 100%; order: -1; }
+  .hero-brand .hb-mark { width: 34%; font-size: 64px; margin-bottom: 8px; }
 }
-.hero-visual.hero-photo { aspect-ratio: 1 / 1; border-radius: 24px; background-position: center; }
 
 /* 예약 카드 버튼 높이 맞춤 */
 .reserve-card { display: flex; flex-direction: column; align-items: center; }
@@ -359,7 +373,6 @@ a.card { display: block; }
 }
 .live-pill { margin-left: 0; }
 .nav { margin: 0 auto; }
-@media (max-width: 960px) { .hero-visual.hero-photo { aspect-ratio: 4 / 3; } }
 @media (max-width: 760px) { .live-pill { margin-left: auto; } }
 
 /* 요일별 진료시간표 */
